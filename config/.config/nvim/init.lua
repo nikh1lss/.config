@@ -1,5 +1,10 @@
 vim.g.mapleader = " "
 
+-- plenary.nvim still calls the deprecated vim.F.if_nil; remove once fixed upstream
+if vim.nonnil then
+  vim.F.if_nil = vim.nonnil
+end
+
 vim.g.clipboard = {
   name = "win32yank",
   copy = {
